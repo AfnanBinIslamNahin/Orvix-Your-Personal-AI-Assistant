@@ -65,7 +65,7 @@ class Storage:
     def add_message(self, chat_id, role, body):
         with self.session() as db:
             db.execute('INSERT INTO messages(chat_id,role,body) VALUES (?,?,?)', (chat_id, role, body))
-            count_row = db.execute('SELECT COUNT(*) FROM messages WHERE chat_id=?', (chat_id,)).fetchone()
+            count_row = db.execute("SELECT COUNT(*) FROM messages WHERE chat_id=? AND role='user'", (chat_id,)).fetchone()
             title_row = db.execute('SELECT title FROM chats WHERE id=?', (chat_id,)).fetchone()
             if role == 'user' and count_row and count_row[0] == 1 and title_row and title_row[0] == 'New chat':
                 db.execute('UPDATE chats SET title=? WHERE id=?', (body[:52], chat_id))
